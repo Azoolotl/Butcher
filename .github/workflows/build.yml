@@ -5,8 +5,6 @@ on:
     branches: [ main ]
     paths:
       - 'source/**'
-      - '.github/workflows/build.yml'
-      - 'README.md'
   workflow_dispatch:
 
 permissions:
@@ -17,20 +15,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  source-bundle-check:
+    name: Check source bundle
+    runs-on: ubuntu-latest
+    outputs:
+      present: ${{ steps.check.outputs.present }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Check for source archive
+        id: check
+        shell: bash
+        run: |
+          if [ -f source/project_unknown_0.5.0_source.zip ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "Project source archive found."
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Upload source/project_unknown_0.5.0_source.zip to build the mod."
+          fi
+
+  source-bundle-needed:
+    name: Waiting for source archive
+    needs: source-bundle-check
+    if: needs.source-bundle-check.outputs.present == 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain required upload
+        run: |
+          echo "No mod JAR was built."
+          echo "Upload the Project UNKNOWN source archive to:"
+          echo "source/project_unknown_0.5.0_source.zip"
+
   build:
     name: Validate and build Minecraft JAR
+    needs: source-bundle-check
+    if: needs.source-bundle-check.outputs.present == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-
-      - name: Check for source archive
-        shell: bash
-        run: |
-          test -f source/project_unknown_0.5.0_source.zip || {
-            echo "::error::Missing source/project_unknown_0.5.0_source.zip"
-            exit 1
-          }
 
       - name: Extract source archive
         shell: bash

@@ -1,0 +1,8 @@
+/build-source/
+/.gradle/
+/build/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

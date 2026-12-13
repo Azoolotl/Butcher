@@ -1,0 +1,74 @@
+name: Build Project UNKNOWN
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'source/**'
+      - '.github/workflows/build.yml'
+      - 'README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: butcher-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Validate and build Minecraft JAR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Check for source archive
+        shell: bash
+        run: |
+          test -f source/project_unknown_0.5.0_source.zip || {
+            echo "::error::Missing source/project_unknown_0.5.0_source.zip"
+            exit 1
+          }
+
+      - name: Extract source archive
+        shell: bash
+        run: |
+          mkdir -p build-source
+          unzip -q source/project_unknown_0.5.0_source.zip -d build-source
+          PROJECT_ROOT="$(find build-source -type f -name settings.gradle -print -quit | xargs -r dirname)"
+          test -n "$PROJECT_ROOT" || {
+            echo "::error::Gradle settings.gradle was not found in the source archive"
+            exit 1
+          }
+          echo "PROJECT_ROOT=$PROJECT_ROOT" >> "$GITHUB_ENV"
+          echo "Project root: $PROJECT_ROOT"
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle 9.2.1
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.2.1'
+
+      - name: Validate mod resources
+        run: python3 "$PROJECT_ROOT/tools/validate_resources.py"
+
+      - name: Build remapped Fabric JAR
+        run: gradle -p "$PROJECT_ROOT" clean build --no-daemon
+
+      - name: Upload distributable JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: butcher-${{ github.ref_name }}
+          path: |
+            build-source/**/build/libs/*.jar
+            !build-source/**/*-dev.jar
+            !build-source/**/*-sources.jar
+          if-no-files-found: error
+          retention-days: 30

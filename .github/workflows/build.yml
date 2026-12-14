@@ -83,22 +83,6 @@ jobs:
       - name: Validate mod resources
         run: python3 "$PROJECT_ROOT/tools/validate_resources.py"
 
-      - name: Print source files for compatibility repair
-        shell: bash
-        run: |
-          for file in build.gradle settings.gradle gradle.properties; do
-            if [ -f "$PROJECT_ROOT/$file" ]; then
-              echo "===== $file ====="
-              cat "$PROJECT_ROOT/$file"
-            fi
-          done
-          for file in src/main/java/com/unknown/projectunknown/entity/MidnightEntity.java src/main/java/com/unknown/projectunknown/world/HorrorDirector.java src/main/java/com/unknown/projectunknown/command/MidnightCommands.java; do
-            if [ -f "$PROJECT_ROOT/$file" ]; then
-              echo "===== $file ====="
-              cat "$PROJECT_ROOT/$file"
-            fi
-          done
-
       - name: Build remapped Fabric JAR
         run: gradle -p "$PROJECT_ROOT" clean build --no-daemon
 

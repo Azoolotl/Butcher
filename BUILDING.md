@@ -10,7 +10,7 @@ Its Gradle configuration follows the standard Fabric Loom repository layout for 
 
 Archive SHA-256:
 
-`672def3a03ebe9d8c6cb330711fcd5d90a9f33a8ecbe08cd8ae4b6dddbe64132`
+`da4bb5b29fb9080d07306716ac3fc8ccf09e792a05c22a78ebf54f386d7b6cb4`
 
 ## Download the JAR
 
@@ -24,13 +24,13 @@ Use the regular remapped JAR, not a `-dev.jar` or `-sources.jar`.
 ## Build target
 
 - Minecraft Java 1.21.11
-- Java 21
+- Java 25 build runtime; Java 21 bytecode target
 - Fabric Loader 0.18.1
 - Fabric API 0.141.7+1.21.11
-- Fabric Loom 1.19.7
+- Fabric Loom 1.19.7 (requires Java 25 to run)
 - GeckoLib 5.4.6
 - Gradle 9.8.2
 
-The workflow extracts the source archive, runs `tools/validate_resources.py`, and then runs `gradle clean build --no-daemon`. The Gradle build includes the JUnit progression tests.
+The workflow runs Gradle/Loom on Java 25 while compiling the mod for Java 21. It extracts the source archive, runs `tools/validate_resources.py`, and then runs `gradle clean build --no-daemon`. The Gradle build includes the JUnit progression tests.
 
 A successful resource check does not replace Minecraft client, world-save, or multiplayer testing. Treat the JAR as a release candidate until it has been tested in-game.

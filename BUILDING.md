@@ -2,15 +2,15 @@
 
 ## Source bundle
 
-The source bundle is stored at:
+The corrected source bundle is stored at:
 
 `source/project_unknown_0.5.0_source.zip`
 
-The Gradle settings in the archive use the standard Fabric Loom repository layout for Minecraft 1.21.11. The source bundle is validated and built automatically whenever it changes on `main`.
+Its Gradle configuration follows the standard Fabric Loom repository layout for Minecraft 1.21.11. GitHub Actions validates and builds the source bundle whenever it changes on `main`.
 
 Archive SHA-256:
 
-`27eef8bab6b9b16c08a0990b1f031eac41ad0b9305bf34ca2eedf69f9e555f94`
+`6a0f9e7ea02ca7bc5fbdc448b4bbc719e06aa27cadbda17821ed2106bb88ba73`
 
 ## Download the JAR
 

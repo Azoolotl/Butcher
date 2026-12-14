@@ -1,18 +1,16 @@
 # Building the mod in this repository
 
-## Upload the source bundle
+## Source bundle
 
-1. Download `project_unknown_0.5.0_source.zip` from the project handoff.
-2. In this repository, create the `source/` directory if it does not exist.
-3. Upload the ZIP at this exact path:
+The source bundle is stored at:
 
-   `source/project_unknown_0.5.0_source.zip`
+`source/project_unknown_0.5.0_source.zip`
 
-4. Commit the upload to `main`. The **Build Project UNKNOWN** workflow runs automatically.
+The Gradle settings in the archive use the standard Fabric Loom repository layout for Minecraft 1.21.11. The source bundle is validated and built automatically whenever it changes on `main`.
 
-Expected archive SHA-256:
+Archive SHA-256:
 
-`2567932e43e2be83c2387cc517a80c7f1c40c220ae6250a948eaeb5fe0a786c5`
+`27eef8bab6b9b16c08a0990b1f031eac41ad0b9305bf34ca2eedf69f9e555f94`
 
 ## Download the JAR
 

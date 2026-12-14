@@ -10,7 +10,7 @@ Its Gradle configuration follows the standard Fabric Loom repository layout for 
 
 Archive SHA-256:
 
-`6a0f9e7ea02ca7bc5fbdc448b4bbc719e06aa27cadbda17821ed2106bb88ba73`
+`672def3a03ebe9d8c6cb330711fcd5d90a9f33a8ecbe08cd8ae4b6dddbe64132`
 
 ## Download the JAR
 
@@ -27,9 +27,9 @@ Use the regular remapped JAR, not a `-dev.jar` or `-sources.jar`.
 - Java 21
 - Fabric Loader 0.18.1
 - Fabric API 0.141.7+1.21.11
-- Fabric Loom 1.14.10
+- Fabric Loom 1.19.7
 - GeckoLib 5.4.6
-- Gradle 9.2.1
+- Gradle 9.8.2
 
 The workflow extracts the source archive, runs `tools/validate_resources.py`, and then runs `gradle clean build --no-daemon`. The Gradle build includes the JUnit progression tests.
 

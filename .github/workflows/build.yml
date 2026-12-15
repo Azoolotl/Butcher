@@ -72,7 +72,7 @@ jobs:
       - name: Apply Minecraft 1.21.11 and GeckoLib 5.4.6 compatibility patch
         shell: bash
         run: |
-          patch --batch --forward -p1 -d "$PROJECT_ROOT" < source/patches/project_unknown_compat.patch
+          python3 source/patches/apply_project_unknown_compat.py "$PROJECT_ROOT"
 
       - name: Set up Java 25
         uses: actions/setup-java@v5
